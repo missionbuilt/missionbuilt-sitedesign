@@ -4,6 +4,7 @@
 ## The short version
 
 - IronStack is a lifting log. Your log lives on your phone and belongs to you.
+- IronStack is for lifters 18 and over.
 - Stack AI is an AI. It can be wrong. You decide what goes on the bar.
 - Lifting is risky. Train within your limits and check with a doctor when in doubt.
 - Social is for the people you train with. Be decent. If you aren't, you lose access.
