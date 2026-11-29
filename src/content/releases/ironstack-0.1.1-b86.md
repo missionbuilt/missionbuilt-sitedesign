@@ -8,11 +8,11 @@ status: shipped
 build: 86
 ---
 
-**Stack AI helps you train around a tweak, and the watch keeps logging when your iPhone is out of reach.**
+**Stack AI helps you train around a tweak, and your watch keeps logging the exercise you're on if your iPhone drops out of reach.**
 
 **What you will notice:**
 - **Stack AI helps when something hurts.** Ask about a tweak or coming back from an injury and you get a swap, a lighter load or a shorter range, then two lines from IronStack telling you to check with your doctor. A warning sign, like numbness or chest pain, gets one line: stop.
-- **The watch keeps going without your iPhone.** Leave it out of reach and you can log up to 20 sets on the watch. They reach your iPhone in order when it's back.
+- **Your watch finishes the exercise you're on.** If your iPhone drops out of reach, the watch keeps logging that exercise's work sets, up to 20, and hands them to your iPhone in order when it's back. Prep sets, supersets and circuits still wait for your iPhone.
 - **The Crown changes the number.** After you tap Weight or Reps, the Crown turns the number instead of scrolling the page.
 - **Coming back counts.** Finish a workout 10 days or more after your last one and "Back at it" is yours, every time.
 - **Social sign-in tells you what went wrong.** No more silent failures, and nothing ever tells you to reinstall.
@@ -20,7 +20,7 @@ build: 86
 
 **Try this:**
 1. Ask Stack AI "my knee hurts on squats, what can I do today?" You should get a swap or a lighter plan, with the two doctor lines at the end.
-2. Start a workout, leave your iPhone in another room, and log three sets on the watch. Walk back and check that all three are on your iPhone.
+2. Start a workout, leave your iPhone in another room, and log three sets of the same exercise on the watch. Walk back and check that all three are on your iPhone.
 3. Ask Stack AI "give me some arm exercises as cards." The card should come with the answer.
 
 **What to test:**
@@ -31,6 +31,7 @@ build: 86
 
 **Known:**
 - Prep sets, supersets and circuits still wait for your iPhone when it's out of reach, and the watch says so.
+- Coach mode shows "of 10" lifters. Coaching at launch is free for up to 5 lifters, and a later build fixes the number.
 - The Crown on the RPE picker, the Clock page's ±15 s and the work timer isn't fixed yet.
 
 ## Every change in this build
@@ -70,4 +71,4 @@ build: 86
 ### Settings
 
 - **CHANGED: Settings › About shows the one not-medical-advice line.** The two longer paragraphs under it are gone.
-- **NEW:** In TestFlight builds, Settings › About › Check Stack AI and Social asks Apple and the servers the questions a Stack AI answer and a Social sign-in depend on, and says PASS or FAIL for each. If one fails, send it with Share Beta Feedback.
+- **NEW:** In TestFlight builds, Settings › About › Check Stack AI and Social asks Apple and the servers the questions a Stack AI answer and a Social sign-in depend on, and says PASS or FAIL for each. If one fails, take a screenshot and send it with TestFlight's feedback.
