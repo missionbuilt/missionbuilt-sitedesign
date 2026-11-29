@@ -17,7 +17,7 @@ import { STACK } from '../../data/apps';
 const IMG = '/images/ironstack/';
 const phone = (f: string, alt: string) => ({ kind: 'phone' as const, shot: { src: `${IMG}${f}.webp`, w: 540, h: 1174, alt } });
 const watch = (f: string, alt: string) => ({ kind: 'watch' as const, shot: { src: `${IMG}${f}.webp`, w: 422, h: 514, alt } });
-const [, meal, mission] = STACK;
+const [, meal] = STACK;
 
 const description = 'IronStack is a lifting log for iPhone and Apple Watch. Log a set in a tap, train with the people you lift with, follow a coach\'s plan and see yourself get stronger. Free to log, with no cap on programs or workouts. In a private beta; on the App Store January 1.';
 const ld = {
@@ -64,7 +64,6 @@ const ld = {
   ]}
   family={{ title: 'Also from Mission Built.', items: [
     { name: meal.name, line: 'Times your meals around your training. In beta.', href: meal.href, icon: meal.icon },
-    { name: mission.name, line: 'On the big screen, and at the coach\'s desk. Coming soon, included.', href: mission.href || undefined, icon: mission.icon },
   ] }}
   promise={{ title: 'Your log stays yours.', line: 'It lives on your phone. No ads, nothing sold. Stack AI, the app\'s AI, stays off until you turn it on, and sees what you share with a coach only if that coach asks it to sum up your week.', href: '/rack/ironstack/privacy' }}
   closer={{ title: 'Join the beta.', line: 'Train on it now. It reaches the App Store January 1.' }}

@@ -26,15 +26,13 @@ import TopNav from '../components/TopNav.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
 import TabletFrame from '../components/TabletFrame.astro';
 import { SHOW_APP_SCREENS } from '../data/screens';
-import { MISSIONSTACK_ANNOUNCED } from '../data/missionstack-gate.mjs';
 import { STACK } from '../data/apps';
 
-const MS = MISSIONSTACK_ANNOUNCED;
 const icon = (key: string) => STACK.find((a) => a.key === key)!.icon;
 
 type Shot = { src: string; w: number; h: number; alt: string };
 interface Block {
-  key: 'ironstack' | 'mealstack' | 'missionstack';
+  key: 'ironstack' | 'mealstack';
   app: string;
   title: string;
   live: string[];
@@ -60,27 +58,15 @@ const blocks: Block[] = [
     shot: { src: '/images/ironstack/coach-plan.webp', w: 540, h: 1174, alt: 'Coach mode in IronStack, the lifter\'s side: Today tagged Coach\'s plan with the planned sets and Start workout.' },
   },
   {
-    key: 'missionstack', app: MS ? 'MissionStack · the gym board' : 'The gym board', title: 'Live in the gym.',
-    live: [
-      'Put the live workout on a TV, an iPad or a Mac. The set, the load, the rest clock and records, big enough to read across the gym.',
-      'Your lifter logs on their iPhone or Apple Watch as always; the board only shows. Scan the board\'s code with your iPhone to pair.',
-      'On Apple TV, the Siri Remote pauses the rest clock.',
-      'One lifter on the board at a time today.',
+    key: 'ironstack', app: 'IronStack on iPad and Mac', title: 'The big screen and the coach desk.',
+    live: [],
+    soon: [
+      'IronStack on iPad and Mac, coming soon. It\'s the same app, and Pro covers every device.',
+      'Put your workout on the big screen with an iPad or a Mac, and later Apple TV.',
+      'The coach desk, in IronStack on an iPad or a Mac. See who needs a look, check the plan against what they lifted, and send the next program.',
     ],
-    soon: ['Supersets and circuits shown as one group.', 'Heart rate on the board.'],
-    later: ['Several lifters on one board.'],
     device: 'tablet',
-    shot: { src: '/images/missionstack/board-ipad.webp', w: 1080, h: 751, alt: 'The gym board on iPad mid-set, one lifter: the exercise, the set, the load and the rest clock.' },
-  },
-  {
-    key: 'missionstack', app: MS ? 'MissionStack · planning' : 'The program builder', title: 'Type it like you say it.',
-    live: [
-      'Lay out a week on an iPad or a Mac: type "front squat 3x5 @7" and the sets fill in. Drag workouts between days, make a superset, repeat a week.',
-      'For now a plan stays on that iPad or Mac; you send programs from your iPhone.',
-    ],
-    soon: ['Send a plan from the iPad or Mac straight to your lifter\'s iPhone.'],
-    device: 'tablet',
-    shot: { src: '/images/missionstack/plan-ipad.webp', w: 1080, h: 751, alt: 'The program builder on iPad: a week of workouts with a typed line filling in its sets.' },
+    shot: { src: '/images/missionstack/board-ipad.webp', w: 1080, h: 751, alt: 'IronStack on an iPad, on the big screen mid-set: the exercise, the set, the load and the rest clock.' },
   },
   {
     key: 'mealstack', app: 'MealStack · fueling', title: 'Your tracker says what you ate. This says when.',
@@ -102,12 +88,6 @@ const setupCoach = [
   { t: 'They say yes.', b: 'One switch, and they pick how far back you see: from today, or 30, 60 or 90 days, or everything.' },
   { t: 'Send the plan.', b: 'Send it from Plan in IronStack. Your lifter accepts it, and their workouts come back as they finish them.' },
 ];
-const setupBoard = [
-  { t: MS ? 'Install MissionStack' : 'Install the board app', b: 'on an iPad, a Mac with Apple silicon or an Apple TV. Choose Start on my own.' },
-  { t: 'Pair.', b: 'Scan the code with the iPhone\'s Camera and tap Pair. The phone and the board need the same Wi-Fi.' },
-  { t: 'Lift.', b: 'The board follows the workout; the phone still logs it.' },
-];
-
 // COPY: coach FAQ (plan §6, Mike 19:06 on age; no prices).
 const faq = [
   { q: 'Can my lifters use Android?', a: 'Not to log, yet.' },
@@ -137,12 +117,12 @@ const faq = [
         {/* COPY */}
         <p class="subtitle">Send the plan. They lift. You see every set. In person or from across the country.</p>
         <ul class="trust" aria-label="The short version">
-          <li>iPhone, Watch, iPad, Mac, Apple TV</li><li>Your lifter says yes first</li><li>Their data is never sold</li>
+          <li>iPhone and Watch today, iPad and Mac coming soon</li><li>Your lifter says yes first</li><li>Their data is never sold</li>
         </ul>
         <a class="cta solid" href="#join">Join the beta →</a>
       </div>
       {SHOW_APP_SCREENS && (
-        <div class="hero-shot" role="img" aria-label="A lifter's plan in IronStack beside the same workout on the gym board">
+        <div class="hero-shot" role="img" aria-label="A lifter's plan in IronStack beside the same workout on a big screen">
           <div class="hs-board"><TabletFrame shot={{ src: '/images/missionstack/board-ipad.webp', w: 1080, h: 751, alt: '' }} lazy={false} fill /></div>
           <div class="hs-phone"><PhoneFrame shot={{ src: '/images/ironstack/coach-plan.webp', w: 540, h: 1174, alt: '' }} lazy={false} /></div>
         </div>
@@ -154,7 +134,7 @@ const faq = [
         <p class="section-label" id="who-h">Who it works for today</p>
         <ul>
           <li>Your lifters log on iPhone.</li>
-          <li>You send programs from your iPhone, and plan on an iPad or a Mac with Apple silicon.</li>
+          <li>You send programs from your iPhone.</li>
           <li>Logging a lifter's sets for them on your phone, and lifters without the app: <span class="tag">Coming soon, included</span></li>
         </ul>
       </div>
@@ -203,8 +183,8 @@ const faq = [
           <ol class="steps">{setupCoach.map((s) => <li><b>{s.t}</b> {s.b}</li>)}</ol>
         </div>
         <div>
-          <p class="k">{MS ? 'MissionStack, for the gym board' : 'The gym board'}</p>
-          <ol class="steps">{setupBoard.map((s) => <li><b>{s.t}</b> {s.b}</li>)}</ol>
+          <p class="k">IronStack on iPad and Mac</p>
+          <p>Coming soon. It's the same app, and Pro covers every device.</p>
         </div>
       </div>
     </section>

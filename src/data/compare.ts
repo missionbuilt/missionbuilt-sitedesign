@@ -13,13 +13,11 @@
  *  - `excerpt: true` means the source page blocked direct reading and the wording came from search
  *    excerpts of that exact page. It renders, and must be opened in a browser before the page goes
  *    public (Billboard's check).
- *  - Our own cells say only what's in testers' hands (IronStack b75, MealStack b92, the board in
- *    0.1.0), or carry `soon` ("Coming soon", in January) or `later` ("Coming later", after launch).
- *  - No prices. MissionStack is named (Mike cleared the name 2026-10-16 08:30).
+ *  - Our own cells say only what's in testers' hands (IronStack on iPhone and Apple Watch), or carry `soon` ("Coming soon", in January) or `later` ("Coming later", after launch).
+ *  - No prices. One app: the board and the coach desk are IronStack on iPad and Mac, never a separate
+ *    app (Mike, #290, 11-28). MissionStack is not named.
  *  - assertPublishable() throws at build time if any rendered text contains "[verify]".
  */
-import { MISSIONSTACK_ANNOUNCED } from './missionstack-gate.mjs';
-
 export type Source = { url: string; excerpt?: boolean };
 export type Cell = { text: string; sources: Source[]; trimmed?: string };
 export type Ours = { text: string; soon?: string; later?: string };
@@ -73,7 +71,7 @@ const ironstack: ComparePage = {
   ],
   intro: [
     'IronStack is a lifting log for iPhone and Apple Watch. You bring your history, log a set by tapping, typing or saying it, and the rest clock talks in your earbuds.',
-    'One thing that isn\'t a row below: the big screen and the coach\'s desk are coming soon, included.',
+    'One thing that isn\'t a row below: IronStack on iPad and Mac is coming soon, with the gym board and the coach desk, in the same app.',
   ],
   rows: [
     {
@@ -145,12 +143,12 @@ const ironstack: ComparePage = {
       },
     },
     {
-      key: 'android',
-      label: 'Android',
-      ours: { text: 'No. iPhone and Apple Watch.' },
+      key: 'platforms',
+      label: 'Where it runs',
+      ours: { text: 'iPhone and Apple Watch, in one app.', soon: 'iPad and Mac in the same app, with the same Pro. Apple TV later.' },
       them: {
-        hevy: { text: 'Yes, plus Wear OS.', sources: [s(HEVY_SITE), s(HEVY_VS_STRONG)] },
-        strong: { text: 'Yes.', sources: [s('https://www.strong.app/')] },
+        hevy: { text: 'iPhone, iPad and Apple Watch, plus Android, Wear OS and the web. Its App Store page also lists Apple Vision.', sources: [s(HEVY_APPSTORE), s(HEVY_VS_STRONG)] },
+        strong: { text: 'iPhone and Apple Watch, plus Android. Its App Store page lists no iPad.', sources: [s(STRONG_APPSTORE), s('https://www.strong.app/')] },
       },
     },
     {
@@ -307,7 +305,7 @@ const coach: ComparePage = {
   ],
   intro: [
     'Coach mode is inside IronStack. You send the plan, your lifter says yes first, and you see every set against your plan, with each change marked in place.',
-    'And on the gym floor, the board puts the live workout on a TV, an iPad or a Mac: the set, the load, the rest clock and records, one lifter at a time today.',
+    'And on the gym floor, the board is part of IronStack: coming soon, put your workout on the big screen with an iPad or a Mac, and later Apple TV.',
   ],
   rows: [
     {
@@ -414,7 +412,7 @@ export function assertPublishable(p: ComparePage): void {
   for (const t of renderedText(p)) {
     if (/\[verify\]/i.test(t)) throw new Error(`compare/${p.slug}: "[verify]" would be published: ${t}`);
     if (/[$€£]\s?\d/.test(t)) throw new Error(`compare/${p.slug}: a price would be published: ${t}`);
-    if (!MISSIONSTACK_ANNOUNCED && /MissionStack/.test(t)) throw new Error(`compare/${p.slug}: names MissionStack before it is cleared: ${t}`);
+    if (/MissionStack/.test(t)) throw new Error(`compare/${p.slug}: names MissionStack, which is not a product: ${t}`);
     if (/—/.test(t)) throw new Error(`compare/${p.slug}: an em dash: ${t}`);
   }
 }
