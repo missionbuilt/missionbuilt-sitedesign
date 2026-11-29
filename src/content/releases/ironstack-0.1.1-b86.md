@@ -31,7 +31,7 @@ build: 86
 
 **Known:**
 - Prep sets, supersets and circuits still wait for your iPhone when it's out of reach, and the watch says so.
-- Coach mode shows "of 10" lifters. Coaching at launch is free for up to 5 lifters, and a later build fixes the number.
+- Coach mode shows "of 10" lifters. That isn't the real limit. Coaching details are coming soon, and a later build fixes the number.
 - The Crown on the RPE picker, the Clock page's ±15 s and the work timer isn't fixed yet.
 
 ## Every change in this build
