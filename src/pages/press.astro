@@ -2,8 +2,7 @@
 /**
  * /press: a small press kit (launch preview, plan §2 and §11 step 9). Icons, real screens, a short
  * founder bio and one contact. Facts only from the About page; no employer named (role card rule).
- * Strings marked COPY are drafts for Mike's yes. MissionStack is named only once
- * MISSIONSTACK_ANNOUNCED. noindex until Mike's yes. No photo yet: Mike picks one.
+ * Strings marked COPY are drafts for Mike's yes. MissionStack is not named (one app, #409). noindex until Mike's yes. No photo yet: Mike picks one.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -14,9 +13,9 @@ const shots = [
   { src: '/images/ironstack/hero-session.webp', label: 'IronStack on iPhone, mid-workout' },
   { src: '/images/ironstack/watch-set.webp', label: 'IronStack on Apple Watch' },
   { src: '/images/mealstack/today-training.webp', label: 'MealStack Today on a training day' },
-  { src: '/images/missionstack/board-ipad.webp', label: 'MissionStack, the gym board on iPad' },
-  { src: '/images/missionstack/board-tv.webp', label: 'MissionStack, the gym board on Apple TV' },
-  { src: '/images/missionstack/plan-ipad.webp', label: 'Planning a week on iPad' },
+  { src: '/images/missionstack/board-ipad.webp', label: 'The board in IronStack on iPad (coming soon)' },
+  { src: '/images/missionstack/board-tv.webp', label: 'The board on Apple TV (later)' },
+  { src: '/images/missionstack/plan-ipad.webp', label: 'Planning a week in IronStack on iPad (coming soon)' },
 ];
 ---
 <BaseLayout
@@ -36,7 +35,7 @@ const shots = [
     <section class="block">
       <p class="label">The short version</p>
       {/* COPY */}
-      <p class="prose">IronStack logs every set on iPhone and Apple Watch. MealStack times your meals around your training. MissionStack plans the weeks on iPad and Mac and puts the live workout on a TV, an iPad or a Mac. They work alone or together, and your log lives on your devices: no third-party analytics, no ads, nothing sold.</p>
+      <p class="prose">IronStack logs every set on iPhone and Apple Watch. MealStack times your meals around your training. IronStack on iPad and Mac is coming soon, in the same app: plan the weeks, coach from a desk, and put your workout on the big screen. They work alone or together, and your log lives on your devices: no third-party analytics, no ads, nothing sold.</p>
     </section>
 
     <section class="block">

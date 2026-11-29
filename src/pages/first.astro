@@ -15,7 +15,7 @@
  *  - Until the BUTTONDOWN_API_KEY secret is set, the function answers "closed", nothing is sent or
  *    stored, and the page says "The list opens soon. Want in now? Join the beta →" (plan §12: no
  *    post to the beta form, whose store keeps addresses with no expiry).
- *  - MissionStack is named only once MISSIONSTACK_ANNOUNCED (src/data/missionstack-gate.mjs).
+ *  - MissionStack is not named: one app, IronStack (#409).
  *
  * No prices and no founding price (Mike 10-15 18:41; 19:06 allows only "Every app has a free way
  * in, plus paid plans").
@@ -23,18 +23,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TopNav from '../components/TopNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { MISSIONSTACK_ANNOUNCED } from '../data/missionstack-gate.mjs';
 
 const LIVE = false;
 
-// COPY: the three apps, each in its card's own promise (/rack). Before the name clears, the third
-// is the gym board, unnamed and unlinked.
+// COPY: the two apps, each in its card's own promise.
 const apps = [
   { name: 'IronStack', line: 'Log fast. See progress.', href: '/rack/ironstack' },
   { name: 'MealStack', line: 'Your tracker says what you ate. This says when.', href: '/rack/mealstack' },
-  MISSIONSTACK_ANNOUNCED
-    ? { name: 'MissionStack', line: 'Your workout on the big screen. Live in the gym.', href: '/rack/missionstack' }
-    : { name: 'The gym board', line: 'Your workout on the big screen. Live in the gym.', href: '' },
 ];
 
 // COPY: the short pre-launch FAQ (plan §9).
