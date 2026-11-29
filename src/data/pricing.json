@@ -20,17 +20,7 @@
     }
   ],
   "coach": {
-    "line": "Coach up to 5 lifters free. Lifters never pay.",
-    "soon": "Coach Pro, for more lifters, is coming soon.",
-    "tiers": [
-      {
-        "id": "coach_free",
-        "name": "Coach Free",
-        "lifters": 5,
-        "monthly": null,
-        "annual": null
-      }
-    ]
+    "line": "Coaching details are coming soon."
   },
   "featureColumns": [
     "Free",

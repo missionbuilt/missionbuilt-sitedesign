@@ -1,5 +1,4 @@
 ---
-import { COACH_FREE_LIFTERS } from '../data/plans';
 /**
  * /coach: the coach's home (#143, widened 2026-10-15). Words: hq/briefs/site/coach-page.md (the
  * product lead, 18:50) and the launch-preview plan §6, with Mike's 19:06 answers (18+, no price
@@ -91,7 +90,7 @@ const setupCoach = [
 // COPY: coach FAQ (plan §6, Mike 19:06 on age; no prices).
 const faq = [
   { q: 'Can my lifters use Android?', a: 'Not to log, yet.' },
-    { q: 'How many lifters can I coach?', a: `Coach Free: up to ${COACH_FREE_LIFTERS} lifters, free. Coach Pro\u00a010 and Coach Pro\u00a025, for up to 10 or 25 lifters, are add-ons to The Full Stack. Pricing coming soon.` },
+  { q: 'How many lifters can I coach?', a: 'Coaching details are coming soon.' },
   { q: 'Can I coach lifters under 18?', a: 'No. IronStack is for lifters 18 and over.' },
   { q: 'I\'m moving from another coaching app. What about my programs?', a: 'Build them with the typed line, or bring a PDF or a photo and Stack AI writes it into Plan. Stack AI has to be on, and it uses your Stack AI allowance.', link: { href: '/rack/compare/truecoach', label: 'How Coach mode compares' } },
 ];
@@ -135,7 +134,7 @@ const faq = [
         <ul>
           <li>Your lifters log on iPhone.</li>
           <li>You send programs from your iPhone.</li>
-          <li>Logging a lifter's sets for them on your phone, and lifters without the app: <span class="tag">Coming soon, included</span></li>
+          <li>Logging a lifter's sets for them on your phone, and lifters without the app: <span class="tag">Coming soon</span></li>
         </ul>
       </div>
     </section>
@@ -155,7 +154,7 @@ const faq = [
               <p class="k"><img class="app-icon" src={icon(b.key).src} width="28" height="28" alt="" loading="lazy" />{b.app}</p>
               <h3 class="v">{b.title}</h3>
               <ul class="pts">{b.live.map((l) => <li>{l}</li>)}</ul>
-              {b.soon && <ul class="pts soon">{b.soon.map((l) => <li><span class="tag">Coming soon, included</span> {l}</li>)}</ul>}
+              {b.soon && <ul class="pts soon">{b.soon.map((l) => <li><span class="tag">Coming soon</span> {l}</li>)}</ul>}
               {b.later && <ul class="pts soon">{b.later.map((l) => <li><span class="tag">Coming later</span> {l}</li>)}</ul>}
             </div>
           </article>
