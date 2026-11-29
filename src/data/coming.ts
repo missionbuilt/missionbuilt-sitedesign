@@ -31,9 +31,9 @@ export const COMING: ComingItem[] = [
     app: 'ironstack',
     when: 'january',
     star: true,
-    title: 'A demo and coaching cues for every lift.',
+    title: 'More cue cards.',
     detail:
-      'Tap Info on an exercise for a cue card: the setup, how it should feel, the usual miss. 410 exercises so far, with demos where there is a clip.',
+      'Tap Info on an exercise for a cue card: the setup, how it should feel, the usual miss. 410 exercises have one today, and more are on the way.',
   },
   {
     id: 'watch-out-of-range',

@@ -60,7 +60,7 @@ const STRONG_APPSTORE = 'https://apps.apple.com/us/app/strong-workout-tracker-gy
 const ironstack: ComparePage = {
   slug: 'hevy-strong',
   title: 'IronStack vs Hevy and Strong: line by line · Mission Built',
-  description: `IronStack against Hevy and Strong, paid tiers included: importing your history, the watch, coaching, social, demos, programs, prep sets and privacy. Checked against their own pages, ${CHECKED}.`,
+  description: `IronStack against Hevy and Strong, paid tiers included: importing your history, the watch, coaching, social, cue cards, programs, prep sets and privacy. Checked against their own pages, ${CHECKED}.`,
   eyebrow: 'Compare · IronStack',
   h1: 'IronStack, line by line.',
   sub: 'Line by line, including what they do better.',
@@ -124,9 +124,9 @@ const ironstack: ComparePage = {
     },
     {
       key: 'demos',
-      label: 'Exercise demos',
+      label: 'Exercise help',
       ours: {
-        text: 'Cue cards for 410 exercises, with demos where there is a clip.',
+        text: 'Cue cards for 410 exercises: the setup, how it should feel and the usual miss.',
       },
       them: {
         hevy: { text: '"400+" exercises with animated demos (its comparison page says about 450). Custom exercises can take a video or GIF.', sources: [s('https://www.hevyapp.com/features/exercise-library/'), s(HEVY_VS_STRONG)] },
@@ -364,7 +364,7 @@ const coach: ComparePage = {
     {
       key: 'limits',
       label: 'Lifters per plan',
-      ours: { text: 'Coach Free: up to 5 lifters. Coach Pro 10 and 25 are add-ons to The Full Stack. Pricing coming soon.' },
+      ours: { text: 'Coaching details are coming soon.' },
       them: {
         truecoach: { text: 'Starter up to 5, Standard up to 20, Pro up to 50. Custom above that.', sources: [s(TC_PRICING)] },
         hevycoach: { text: 'Client bands from 1–10 up to 501–1,000.', sources: [s('https://hevycoach.com/pricing/')] },

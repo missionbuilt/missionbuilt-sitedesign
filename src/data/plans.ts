@@ -116,19 +116,17 @@ export const rows: Row[] = [
     ],
   },
   {
-    app: 'missionstack',
-    name: 'MissionStack',
-    href: '/rack/missionstack',
-    note: 'Free, with every plan.',
+    app: 'ironstack',
+    name: 'IronStack on iPad and Mac',
+    href: '/rack/ironstack',
+    note: 'Coming soon, in the same app.',
     tiers: [
       {
-        id: 'missionstack_free', name: 'MissionStack Free', kind: 'free', tag: 'Free',
-        line: 'The gym board is free in MissionStack.',
+        id: 'ironstack_ipad_free', name: 'IronStack Free', kind: 'free', tag: 'Free',
+        line: 'The iPad and Mac layout and the solo board are in IronStack Free, coming soon.',
         items: [
-          { text: 'The gym board' },
-          { text: 'Plan your weeks' },
-          { text: 'Scan to pair, no account' },
-          { text: 'Meals on the big screen', soon: true },
+          { text: 'The iPad and Mac layout', soon: true },
+          { text: 'Put your workout on the big screen: an iPad or a Mac, and later Apple TV', soon: true },
         ],
       },
     ],
@@ -138,12 +136,11 @@ export const rows: Row[] = [
 export const fullStack = {
   name: 'The Full Stack',
   tag: 'Best deal',
-  line: 'Every app at its best, on one subscription.',
+  line: 'Both apps at their best, on one subscription.',
   items: [
     { text: 'IronStack Pro' },
     { text: 'MealStack Pro' },
-    { text: 'MissionStack' },
-    { text: 'Stack AI across all three' },
+    { text: 'Stack AI across both' },
   ] as Item[],
   price: 'full_stack' as keyof typeof PRICES,
 };
@@ -151,22 +148,10 @@ export const fullStack = {
 export const principles = [
   'Everything you build or log stays yours, even if a plan ends.',
   'No ads. Nothing sold.',
-  "Lifters never pay for their coach's plan.",
 ];
 
-/** The free coach level's size (Mike 10-16 17:11: "coach mode (first level) is missing Free"). The product lead's rework may change it; change it here. */
-export const COACH_FREE_LIFTERS = 5;
-
-// COPY: the coach levels. The paid ones are add-ons to The Full Stack (Mike 09:41), no prices.
-export const coach = {
-  line: `Up to ${COACH_FREE_LIFTERS} lifters: Coach Free. More: The Full Stack plus Coach Pro 10 or 25. Your lifters never pay, and on Coach Pro they get IronStack Pro while they're linked.`,
-  free: { id: 'coach_free', name: 'Coach Free', tag: 'Free', lifters: `Coach up to ${COACH_FREE_LIFTERS} lifters`, line: 'Send plans and see every set, in Coach mode in IronStack.' },
-  addons: [
-    { id: 'coach_10', name: 'Coach Pro\u00a010', lifters: 'Up to 10 lifters', price: 'coach_10' as keyof typeof PRICES },
-    { id: 'coach_25', name: 'Coach Pro\u00a025', lifters: 'Up to 25 lifters', price: 'coach_25' as keyof typeof PRICES },
-  ],
-  addonLine: 'Add-ons to The Full Stack, for coaches with more lifters.',
-};
+// Coach: no lifter count, tier or price until Mike decides how to talk about Coach (11-28 9:13 PM, #411).
+export const coach = { line: 'Coaching details are coming soon.' };
 
 /** What a slot shows: the price once public, the draft line until then. */
 export function priceText(key?: keyof typeof PRICES): string {
