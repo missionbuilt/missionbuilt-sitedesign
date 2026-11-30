@@ -77,7 +77,7 @@ const ironstack: ComparePage = {
     {
       key: 'import',
       label: 'Bring your history',
-      ours: { text: 'Hevy and Strong exports bring your history and routines. JuggernautAI and any spreadsheet you kept bring history. A preview shows what it found before anything is saved.' },
+      ours: { text: 'Hevy and Strong exports bring your history and routines. JuggernautAI and any spreadsheet you kept bring history. A preview counts what\'s in the file before anything comes in.' },
       them: {
         hevy: { text: 'Imports Strong CSV files only. One import per account, which can be reverted. Files converted from other apps are not supported.', sources: [s('https://help.hevyapp.com/hc/en-us/articles/38001424401943', true), s(HEVY_VS_STRONG)] },
         strong: { text: 'No import. Strong\'s own CSV export "cannot be imported back into Strong."', sources: [s('https://help.strongapp.io/article/235-export-workout-data')] },
